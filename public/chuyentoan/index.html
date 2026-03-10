@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Luyện Thi Vào 10 Chuyên Toán | VietElite</title>
+
+    <!-- Google Fonts: Be Vietnam Pro cho phong cách học thuật, hiện đại -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#6BB81A',
+                            gray: '#414141',
+                        },
+                        secondary: {
+                            deep_green: '#41700F',
+                            navy: '#2C3E50',
+                        },
+                        accent: {
+                            orange: '#FFB74D',
+                            mint: '#E8F5E9',
+                        },
+                        neutral: {
+                            white: '#FFFFFF',
+                            light: '#F5F5F5',
+                            border: '#E0E0E0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Component Logic đếm số cho phần Social Proof (Phải đặt trước khi load Alpine) -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('counter', (target, suffix = '') => ({
+                count: 0,
+                target: target,
+                suffix: suffix,
+                init() {
+                    let observer = new IntersectionObserver(entries => {
+                        if (entries[0].isIntersecting) {
+                            this.animate();
+                            observer.disconnect();
+                        }
+                    });
+                    observer.observe(this.$el);
+                },
+                animate() {
+                    let duration = 2000;
+                    let start = performance.now();
+                    let animateStep = (timestamp) => {
+                        let progress = (timestamp - start) / duration;
+                        if (progress > 1) progress = 1;
+                        // Ease out cubic
+                        let easeProgress = 1 - Math.pow(1 - progress, 3);
+                        this.count = Math.floor(easeProgress * this.target);
+                        if (progress < 1) window.requestAnimationFrame(animateStep);
+                    };
+                    window.requestAnimationFrame(animateStep);
+                }
+            }));
+        });
+    </script>
+
+    <!-- Alpine.js & Plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+
+        /* Custom Gradient for Hero Background based on Background Mint */
+        .bg-hero-pattern {
+            background: linear-gradient(135deg, #E8F5E9 0%, #FFFFFF 100%);
+        }
+    </style>
+</head>
+
+<body class="font-sans text-[#212121] antialiased bg-neutral-white">
+
+    <!-- Navbar -->
+    <header
+        class="fixed w-full bg-neutral-white/95 backdrop-blur-sm border-b border-neutral-border z-50 transition-all duration-300"
+        x-data="{ scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 20)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <div
+                    class="w-10 h-10 bg-brand-green rounded-lg flex items-center justify-center text-neutral-white font-bold text-xl shadow-md">
+                    VE
+                </div>
+                <span class="font-bold text-xl text-brand-gray tracking-tight hidden sm:block">VietElite</span>
+            </div>
+            <nav class="hidden md:flex gap-8 font-medium text-brand-gray">
+                <a href="#giai-phap" class="hover:text-brand-green transition-colors">Giải pháp</a>
+                <a href="#lo-trinh" class="hover:text-brand-green transition-colors">Lộ trình</a>
+                <a href="#thanh-tich" class="hover:text-brand-green transition-colors">Thành tích</a>
+                <a href="#giao-vien" class="hover:text-brand-green transition-colors">Giáo viên</a>
+            </nav>
+            <a href="#dang-ky"
+                class="bg-brand-green hover:bg-secondary-deep_green text-neutral-white px-6 py-2.5 rounded-lg font-semibold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                Đăng ký thi thử
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-hero-pattern overflow-hidden min-h-[90vh] flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center"
+            x-data="{ show: false }" x-init="setTimeout(() => show = true, 150)">
+            <div x-show="show" x-transition:enter="transition ease-out duration-1000"
+                x-transition:enter-start="opacity-0 translate-y-12" x-transition:enter-end="opacity-100 translate-y-0"
+                x-cloak class="relative z-10">
+                <div
+                    class="inline-block bg-accent-mint text-brand-green font-semibold px-4 py-1.5 rounded-full mb-6 border border-brand-green/20">
+                    Khóa học luyện thi 2026
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand-gray leading-tight mb-6">
+                    CHINH PHỤC CÁNH CỬA TRƯỜNG CHUYÊN:<br>
+                    <span class="text-brand-green">LÀM CHỦ TƯ DUY TOÁN HỌC.</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-xl leading-relaxed">
+                    Lộ trình luyện thi chuyên sâu dành riêng cho học sinh lớp 9 mục tiêu Top 1: AMS, Cầu Giấy, KHTN, Sư
+                    Phạm. Hệ thống hóa kiến thức, tối ưu điểm trình bày.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#dang-ky"
+                        class="bg-brand-green hover:bg-secondary-deep_green text-neutral-white text-center px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-brand-green/30 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        NHẬN LỘ TRÌNH CHIẾN THUẬT
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="mt-8 flex items-center gap-4 text-sm text-gray-500 font-medium">
+                    <div class="flex -space-x-2">
+                        <img class="w-8 h-8 rounded-full border-2 border-white"
+                            src="https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&q=80&w=100&h=100"
+                            alt="Student">
+                        <img class="w-8 h-8 rounded-full border-2 border-white"
+                            src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&q=80&w=100&h=100"
+                            alt="Student">
+                        <img class="w-8 h-8 rounded-full border-2 border-white"
+                            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100&h=100"
+                            alt="Student">
+                    </div>
+                    <span>Hơn 500+ học sinh đã đỗ NV1 năm 2025</span>
+                </div>
+            </div>
+
+            <div class="relative" x-show="show" x-transition:enter="transition ease-out duration-1000 delay-300"
+                x-transition:enter-start="opacity-0 translate-x-12" x-transition:enter-end="opacity-100 translate-x-0"
+                x-cloak>
+                <div class="absolute inset-0 bg-brand-green/10 rounded-[2rem] transform rotate-3 scale-105"></div>
+                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&q=80&w=1000"
+                    alt="Học sinh tập trung học toán"
+                    class="relative rounded-[2rem] shadow-2xl object-cover h-[500px] w-full z-10">
+
+                <!-- Floating Badge -->
+                <div class="absolute -bottom-6 -left-6 bg-neutral-white p-4 rounded-xl shadow-xl z-20 flex items-center gap-4 animate-bounce"
+                    style="animation-duration: 3s;">
+                    <div class="bg-accent-orange/20 p-3 rounded-full text-accent-orange">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 font-semibold uppercase">Tỷ lệ đỗ</p>
+                        <p class="text-xl font-bold text-brand-gray">92% NV1</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Solution Section -->
+    <section id="giai-phap" class="py-24 bg-neutral-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" x-data="{ shown: false }" x-intersect.once="shown = true">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-gray mb-6" x-show="shown"
+                    x-transition:enter="transition ease-out duration-700"
+                    x-transition:enter-start="opacity-0 translate-y-8"
+                    x-transition:enter-end="opacity-100 translate-y-0" x-cloak>
+                    Tại sao 90% học sinh giỏi Toán vẫn "vấp ngã" trước cửa trường chuyên?
+                </h2>
+                <p class="text-gray-600 text-lg" x-show="shown"
+                    x-transition:enter="transition ease-out duration-700 delay-200" x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100" x-cloak>
+                    Đề thi chuyên không chỉ khó hơn, nó yêu cầu một hệ tư duy hoàn toàn khác biệt. Giỏi ở trường là chưa
+                    đủ.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8" x-data="{ shown: false }" x-intersect.once="shown = true">
+                <!-- Nỗi đau 1 -->
+                <div class="p-8 border border-neutral-border rounded-2xl hover:shadow-xl transition-all duration-300 bg-neutral-light group"
+                    x-show="shown" x-transition:enter="transition ease-out duration-700 delay-100"
+                    x-transition:enter-start="opacity-0 translate-y-8"
+                    x-transition:enter-end="opacity-100 translate-y-0" x-cloak>
+                    <div
+                        class="w-14 h-14 bg-gray-200 text-gray-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-green group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-gray mb-4">Hổng chuyên đề trọng điểm</h3>
+                    <p class="text-gray-600">Học nhiều nhưng không hệ thống được các mảng khó như Số học, Bất đẳng thức,
+                        Tổ hợp, dẫn đến "bơi" trong phòng thi.</p>
+                </div>
+
+                <!-- Giải pháp VietElite (Highlight) -->
+                <div class="p-8 border-2 border-brand-green rounded-2xl shadow-xl bg-neutral-white relative transform md:-translate-y-4 z-10"
+                    x-show="shown" x-transition:enter="transition ease-out duration-700 delay-300"
+                    x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                    x-cloak>
+                    <div
+                        class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-green text-neutral-white px-6 py-1.5 rounded-full text-sm font-bold shadow-md whitespace-nowrap">
+                        GIẢI PHÁP TỪ VIETELITE
+                    </div>
+                    <div
+                        class="w-14 h-14 bg-accent-mint text-brand-green rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-green mb-4">Phương pháp 3S Độc Quyền</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-2">
+                            <svg class="w-5 h-5 text-brand-green shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span><strong class="text-brand-gray">Smart:</strong> Tư duy bản chất, không học vẹt.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-5 h-5 text-brand-green shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span><strong class="text-brand-gray">Strategic:</strong> Chiến thuật làm bài tối ưu
+                                điểm.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-5 h-5 text-brand-green shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span><strong class="text-brand-gray">Strong:</strong> Rèn luyện bản lĩnh phòng thi
+                                thép.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Nỗi đau 2 -->
+                <div class="p-8 border border-neutral-border rounded-2xl hover:shadow-xl transition-all duration-300 bg-neutral-light group"
+                    x-show="shown" x-transition:enter="transition ease-out duration-700 delay-500"
+                    x-transition:enter-start="opacity-0 translate-y-8"
+                    x-transition:enter-end="opacity-100 translate-y-0" x-cloak>
+                    <div
+                        class="w-14 h-14 bg-gray-200 text-gray-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-green group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-gray mb-4">Mất điểm trình bày "oan uổng"</h3>
+                    <p class="text-gray-600">Nghĩ ra hướng làm nhưng trình bày thiếu logic, lập luận lỏng lẻo dẫn đến
+                        việc rơi rụng những 0.25 - 0.5 điểm mang tính quyết định.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="lo-trinh" class="py-24 bg-neutral-light relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-accent-mint rounded-full blur-3xl opacity-50 -mr-20 -mt-20">
+        </div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-green rounded-full blur-3xl opacity-10 -ml-20 -mb-20">
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" x-data="{ shown: false }"
+            x-intersect.once.margin.-100px="shown = true">
+            <div class="text-center mb-16">
+                <span class="text-brand-green font-bold tracking-wider uppercase text-sm">Hành trình 90 ngày</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-gray mt-2">Lộ Trình "Về Đích" 2026</h2>
+            </div>
+
+            <div class="relative border-l-4 border-brand-green/30 ml-4 md:ml-12 pl-8 md:pl-12 space-y-16">
+                <!-- Chạy dọc timeline -->
+                <div class="absolute top-0 left-[-4px] w-1 bg-brand-green transition-all duration-1000 ease-out"
+                    :style="shown ? 'height: 100%' : 'height: 0%'"></div>
+
+                <!-- Stage 1 -->
+                <div class="relative" x-show="shown" x-transition:enter="transition ease-out duration-700 delay-300"
+                    x-transition:enter-start="opacity-0 translate-x-8"
+                    x-transition:enter-end="opacity-100 translate-x-0" x-cloak>
+                    <div
+                        class="absolute w-8 h-8 bg-brand-green rounded-full -left-[49px] md:-left-[65px] top-1 border-4 border-neutral-light flex items-center justify-center text-white font-bold text-xs shadow-md">
+                        1</div>
+                    <div
+                        class="bg-neutral-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-neutral-border">
+                        <span class="text-sm font-bold text-brand-green mb-2 block">Tháng 1 - Tháng 2</span>
+                        <h3 class="text-2xl font-bold text-brand-gray mb-3">TỔNG ÔN TOÀN DIỆN (Total Review)</h3>
+                        <p class="text-gray-600">Rà soát toàn bộ kiến thức môn Toán cấp THCS, lấp đầy mọi lỗ hổng căn
+                            bản. Hệ thống hóa lại tư duy giải toán một cách logic và khoa học nhất.</p>
+                    </div>
+                </div>
+                <!-- Stage 2 -->
+                <div class="relative" x-show="shown" x-transition:enter="transition ease-out duration-700 delay-600"
+                    x-transition:enter-start="opacity-0 translate-x-8"
+                    x-transition:enter-end="opacity-100 translate-x-0" x-cloak>
+                    <div
+                        class="absolute w-8 h-8 bg-brand-green rounded-full -left-[49px] md:-left-[65px] top-1 border-4 border-neutral-light flex items-center justify-center text-white font-bold text-xs shadow-md">
+                        2</div>
+                    <div
+                        class="bg-neutral-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-neutral-border">
+                        <span class="text-sm font-bold text-brand-green mb-2 block">Tháng 3 - Tháng 4</span>
+                        <h3 class="text-2xl font-bold text-brand-gray mb-3">BỨT PHÁ CHUYÊN ĐỀ (Specialization)</h3>
+                        <p class="text-gray-600">Tập trung "công phá" 12 chuyên đề Toán chuyên khó nhất. Rèn luyện kỹ
+                            năng trình bày chặt chẽ, chính xác từng bước để không bị trừ điểm oan uổng.</p>
+                    </div>
+                </div>
+                <!-- Stage 3 -->
+                <div class="relative" x-show="shown" x-transition:enter="transition ease-out duration-700 delay-900"
+                    x-transition:enter-start="opacity-0 translate-x-8"
+                    x-transition:enter-end="opacity-100 translate-x-0" x-cloak>
+                    <div
+                        class="absolute w-10 h-10 bg-accent-orange animate-bounce rounded-full -left-[53px] md:-left-[69px] top-0 border-4 border-neutral-light flex items-center justify-center text-white font-bold text-sm shadow-[0_0_15px_rgba(255,183,77,0.6)]">
+                        3</div>
+                    <div
+                        class="bg-neutral-white p-8 rounded-2xl shadow-lg border-2 border-accent-orange relative overflow-hidden">
+                        <div
+                            class="absolute top-0 right-0 bg-accent-orange text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                            QUAN TRỌNG</div>
+                        <span class="text-sm font-bold text-accent-orange mb-2 block">Tháng 5 - Tháng 6</span>
+                        <h3 class="text-2xl font-bold text-brand-gray mb-3">THỰC CHIẾN LUYỆN ĐỀ (Mock Exam)</h3>
+                        <p class="text-gray-600">Cọ xát liên tục với ngân hàng đề thi độc quyền 2026. Tham gia kỳ thi
+                            thử quy mô lớn <strong class="text-brand-gray">Let's Shine</strong> để rèn luyện bản lĩnh
+                            phòng thi thép, sẵn sàng 100% phong độ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Stats -->
+    <section id="thanh-tich" class="py-20 bg-secondary-navy text-neutral-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center" x-data="{ shown: false }"
+                x-intersect.once="shown = true">
+                <div class="p-4" x-show="shown" x-transition:enter="transition ease-out duration-700"
+                    x-transition:enter-start="opacity-0 scale-50" x-transition:enter-end="opacity-100 scale-100"
+                    x-cloak>
+                    <div
+                        class="text-4xl md:text-5xl font-extrabold text-accent-orange mb-2 flex justify-center items-center">
+                        <span x-data="counter(92)" x-text="count">0</span>%
+                    </div>
+                    <p class="text-gray-300 font-medium text-sm md:text-base">Đỗ nguyện vọng 1</p>
+                </div>
+                <div class="p-4" x-show="shown" x-transition:enter="transition ease-out duration-700 delay-150"
+                    x-transition:enter-start="opacity-0 scale-50" x-transition:enter-end="opacity-100 scale-100"
+                    x-cloak>
+                    <div
+                        class="text-4xl md:text-5xl font-extrabold text-brand-green mb-2 flex justify-center items-center">
+                        <span x-data="counter(500)" x-text="count">0</span>+
+                    </div>
+                    <p class="text-gray-300 font-medium text-sm md:text-base">Học sinh đỗ chuyên mỗi năm</p>
+                </div>
+                <div class="p-4" x-show="shown" x-transition:enter="transition ease-out duration-700 delay-300"
+                    x-transition:enter-start="opacity-0 scale-50" x-transition:enter-end="opacity-100 scale-100"
+                    x-cloak>
+                    <div
+                        class="text-4xl md:text-5xl font-extrabold text-brand-green mb-2 flex justify-center items-center">
+                        <span x-data="counter(10)" x-text="count">0</span>+
+                    </div>
+                    <p class="text-gray-300 font-medium text-sm md:text-base">Năm kinh nghiệm luyện thi</p>
+                </div>
+                <div class="p-4" x-show="shown" x-transition:enter="transition ease-out duration-700 delay-450"
+                    x-transition:enter-start="opacity-0 scale-50" x-transition:enter-end="opacity-100 scale-100"
+                    x-cloak>
+                    <div
+                        class="text-4xl md:text-5xl font-extrabold text-accent-orange mb-2 flex justify-center items-center">
+                        <span x-data="counter(100)" x-text="count">0</span>%
+                    </div>
+                    <p class="text-gray-300 font-medium text-sm md:text-base">Giáo viên đạt chuẩn</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="giao-vien" class="py-24 bg-neutral-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" x-data="{ shown: false }" x-intersect.once="shown = true">
+                <span class="text-brand-green font-bold tracking-wider uppercase text-sm">Đội ngũ chuyên gia</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-gray mt-2 mb-6" x-show="shown"
+                    x-transition:enter="transition ease-out duration-700"
+                    x-transition:enter-start="opacity-0 translate-y-8"
+                    x-transition:enter-end="opacity-100 translate-y-0" x-cloak>
+                    Học cùng những "Kiến trúc sư" tri thức
+                </h2>
+                <p class="text-gray-600 text-lg" x-show="shown"
+                    x-transition:enter="transition ease-out duration-700 delay-200" x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100" x-cloak>
+                    Họ không chỉ là những chuyên gia đầu ngành mà còn là người truyền cảm hứng, thấu hiểu từng điểm
+                    mạnh, điểm yếu của mỗi học sinh.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Teacher 1 -->
+                <div
+                    class="bg-neutral-light rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <div
+                            class="absolute inset-0 bg-brand-green/20 group-hover:bg-transparent transition-colors z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&q=80&w=600"
+                            alt="Thầy Giáo"
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-brand-gray">Thầy Nguyễn Văn A</h3>
+                        <p class="text-brand-green font-semibold mb-3">Tổ trưởng chuyên môn Toán</p>
+                        <p class="text-gray-600 text-sm">Hơn 15 năm kinh nghiệm luyện thi vào chuyên AMS, KHTN. Đã giúp
+                            hàng trăm học sinh đỗ điểm cao.</p>
+                    </div>
+                </div>
+                <!-- Teacher 2 -->
+                <div
+                    class="bg-neutral-light rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group transform md:-translate-y-4">
+                    <div class="h-64 overflow-hidden relative">
+                        <div
+                            class="absolute inset-0 bg-brand-green/20 group-hover:bg-transparent transition-colors z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600"
+                            alt="Cô Giáo"
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-brand-gray">Cô Trần Thị B</h3>
+                        <p class="text-brand-green font-semibold mb-3">Chuyên gia Hình Học</p>
+                        <p class="text-gray-600 text-sm">Thạc sĩ Toán học. Nổi tiếng với phương pháp "Hình học trực
+                            quan", giúp học sinh yêu và hiểu sâu bản chất.</p>
+                    </div>
+                </div>
+                <!-- Teacher 3 -->
+                <div
+                    class="bg-neutral-light rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <div
+                            class="absolute inset-0 bg-brand-green/20 group-hover:bg-transparent transition-colors z-10">
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&q=80&w=600"
+                            alt="Thầy Giáo"
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-brand-gray">Thầy Lê Hoàng C</h3>
+                        <p class="text-brand-green font-semibold mb-3">Chuyên gia Số Học & BĐT</p>
+                        <p class="text-gray-600 text-sm">Tác giả nhiều đầu sách luyện thi chuyên. Có chiến thuật "bẻ
+                            khóa" các bài toán Bất đẳng thức cực hay.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form (CTA) -->
+    <section id="dang-ky" class="py-24 bg-accent-mint relative">
+        <!-- Decorative elements -->
+        <div class="absolute top-10 left-10 text-brand-green/20">
+            <svg width="100" height="100" fill="currentColor" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-dasharray="5,5" />
+            </svg>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div x-data="{ shown: false }" x-intersect.once="shown = true">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-gray mb-6" x-show="shown"
+                    x-transition:enter="transition ease-out duration-700"
+                    x-transition:enter-start="opacity-0 translate-x-[-20px]"
+                    x-transition:enter-end="opacity-100 translate-x-0" x-cloak>
+                    Sẵn sàng cho chặng nước rút?
+                </h2>
+                <p class="text-lg text-gray-700 mb-6" x-show="shown"
+                    x-transition:enter="transition ease-out duration-700 delay-200" x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100" x-cloak>
+                    Hãy để VietElite đồng hành cùng con bạn kiến tạo thành công trong kỳ thi chuyển cấp sắp tới.
+                </p>
+
+                <div class="bg-accent-orange/10 border-l-4 border-accent-orange p-6 rounded-r-lg mb-8" x-show="shown"
+                    x-transition:enter="transition ease-out duration-700 delay-300"
+                    x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                    x-cloak>
+                    <div class="flex items-center gap-3 mb-2">
+                        <svg class="w-6 h-6 text-accent-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h4 class="font-bold text-brand-gray">ƯU ĐÃI EARLY BIRD</h4>
+                    </div>
+                    <p class="text-gray-700">Giảm ngay <strong class="text-accent-orange text-lg">15% học phí</strong>
+                        cho 10 học sinh đăng ký sớm nhất trong tháng này.</p>
+                </div>
+
+                <ul class="space-y-4" x-show="shown" x-transition:enter="transition ease-out duration-700 delay-400"
+                    x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-cloak>
+                    <li class="flex items-center gap-3 text-gray-700 font-medium">
+                        <div class="bg-brand-green/20 p-1 rounded-full"><svg class="w-4 h-4 text-brand-green"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg></div>
+                        Kiểm tra năng lực đầu vào miễn phí
+                    </li>
+                    <li class="flex items-center gap-3 text-gray-700 font-medium">
+                        <div class="bg-brand-green/20 p-1 rounded-full"><svg class="w-4 h-4 text-brand-green"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg></div>
+                        Tư vấn lộ trình học tập cá nhân hóa 1:1
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Form -->
+            <div class="bg-neutral-white p-8 md:p-10 rounded-2xl shadow-2xl relative z-10"
+                x-data="{ isSubmitting: false, submitted: false }">
+                <div x-show="!submitted">
+                    <h3 class="text-2xl font-bold text-center text-brand-gray mb-8">Đăng Ký Tư Vấn</h3>
+                    <form
+                        @submit.prevent="isSubmitting = true; setTimeout(() => { isSubmitting = false; submitted = true; }, 1500)"
+                        class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Họ tên Phụ huynh / Học sinh
+                                *</label>
+                            <input type="text"
+                                class="w-full px-4 py-3 bg-neutral-light border border-neutral-border rounded-xl focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all"
+                                placeholder="Nguyễn Văn A" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Số điện thoại *</label>
+                            <input type="tel"
+                                class="w-full px-4 py-3 bg-neutral-light border border-neutral-border rounded-xl focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all"
+                                placeholder="09xx xxx xxx" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Trường mục tiêu *</label>
+                            <select
+                                class="w-full px-4 py-3 bg-neutral-light border border-neutral-border rounded-xl focus:outline-none focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all appearance-none"
+                                required>
+                                <option value="" disabled selected>Chọn trường chuyên mục tiêu...</option>
+                                <option value="ams">Chuyên Hà Nội - Amsterdam</option>
+                                <option value="khtn">Chuyên KHTN</option>
+                                <option value="supham">Chuyên Sư Phạm</option>
+                                <option value="caugiay">THCS Cầu Giấy (Chất lượng cao)</option>
+                                <option value="khac">Khác</option>
+                            </select>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-brand-green hover:bg-secondary-deep_green text-neutral-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-xl mt-4 flex items-center justify-center gap-2"
+                            :disabled="isSubmitting" :class="{ 'opacity-75 cursor-not-allowed': isSubmitting }">
+                            <span x-show="!isSubmitting">ĐĂNG KÝ & NHẬN LỘ TRÌNH</span>
+                            <span x-show="isSubmitting" x-cloak>ĐANG GỬI...</span>
+                            <svg x-show="!isSubmitting" class="w-5 h-5" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </button>
+                        <p class="text-xs text-center text-gray-500 mt-4">Thông tin của bạn được bảo mật tuyệt đối bởi
+                            VietElite.</p>
+                    </form>
+                </div>
+
+                <!-- Success Message -->
+                <div x-show="submitted" x-cloak class="text-center py-12"
+                    x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 scale-90"
+                    x-transition:enter-end="opacity-100 scale-100">
+                    <div
+                        class="w-20 h-20 bg-brand-green/20 text-brand-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-gray mb-2">Đăng ký thành công!</h3>
+                    <p class="text-gray-600 mb-6">Cảm ơn bạn đã quan tâm. Chuyên viên của VietElite sẽ liên hệ qua số
+                        điện thoại để tư vấn chi tiết trong vòng 24h tới.</p>
+                    <button @click="submitted = false" class="text-brand-green font-semibold hover:underline">Gửi thêm
+                        yêu cầu</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-navy text-neutral-white py-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-12">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            class="w-10 h-10 bg-brand-green rounded-lg flex items-center justify-center text-neutral-white font-bold text-xl">
+                            VE
+                        </div>
+                        <span class="font-bold text-2xl tracking-tight">VietElite</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed max-w-sm">
+                        Hệ thống giáo dục chất lượng cao, đồng hành cùng học sinh chinh phục đỉnh cao tri thức và đỗ vào
+                        các trường chuyên hàng đầu.
+                    </p>
+                    <div class="flex gap-4">
+                        <!-- Social Icons -->
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-brand-green hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-brand-green hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="text-lg font-bold mb-6 text-neutral-white">Liên kết nhanh</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#giai-phap" class="text-gray-400 hover:text-brand-green transition-colors">Phương
+                                pháp 3S</a></li>
+                        <li><a href="#lo-trinh" class="text-gray-400 hover:text-brand-green transition-colors">Lộ trình
+                                2026</a></li>
+                        <li><a href="#giao-vien" class="text-gray-400 hover:text-brand-green transition-colors">Đội ngũ
+                                giáo viên</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-brand-green transition-colors">Kỳ thi Let's
+                                Shine</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="text-lg font-bold mb-6 text-neutral-white">Liên Hệ</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-gray-400">
+                            <svg class="w-5 h-5 mt-1 shrink-0 text-brand-green" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span>Hội sở: 123 Đường XYZ, Quận Cầu Giấy, Hà Nội <br>(Cùng 5 chi nhánh khác)</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <svg class="w-5 h-5 shrink-0 text-brand-green" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                </path>
+                            </svg>
+                            <span>Hotline: <strong class="text-white">1900 xxxx</strong></span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <svg class="w-5 h-5 shrink-0 text-brand-green" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                            <span>Email: contact@vietelite.edu.vn</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 VietElite Education System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed CTA on Mobile/Scroll down -->
+    <div class="fixed bottom-0 left-0 w-full p-4 bg-white border-t border-neutral-border md:hidden z-50 flex gap-2 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]"
+        x-data="{ showFixed: false }" @scroll.window="showFixed = (window.pageYOffset > 500)">
+        <a href="#dang-ky" x-show="showFixed" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="translate-y-full" x-transition:enter-end="translate-y-0" x-cloak
+            class="flex-1 bg-brand-green hover:bg-secondary-deep_green text-white text-center py-3 rounded-lg font-bold shadow-md">
+            Đăng ký tư vấn ngay
+        </a>
+    </div>
+
+</body>
+
+</html>
