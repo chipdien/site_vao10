@@ -1,0 +1,53 @@
+{
+    "brand": "VietElite Education System",
+    "version": "1.0",
+    "theme": "Growth & Professionalism",
+    "colors": {
+        "primary": {
+            "brand_green": {
+                "hex": "#6BB81A",
+                "rgb": "rgb(107, 184, 26)",
+                "cmyk": "60, 0, 100, 0",
+                "meaning": "Sức sống, sự phát triển và tri thức",
+                "usage": "Logo, nút bấm chính (CTA), tiêu đề quan trọng"
+            },
+            "brand_gray": {
+                "hex": "#414141",
+                "rgb": "rgb(65, 65, 65)",
+                "cmyk": "0, 0, 0, 85",
+                "meaning": "Sự ổn định, chuyên nghiệp và uy tín",
+                "usage": "Văn bản chính, tiêu đề phụ, thanh điều hướng"
+            }
+        },
+        "secondary": {
+            "deep_green": {
+                "hex": "#41700F",
+                "usage": "Trạng thái hover, đổ bóng hoặc các mảng màu đậm"
+            },
+            "academic_navy": {
+                "hex": "#2C3E50",
+                "usage": "Phần chân trang (footer) hoặc các khối tin tức học thuật"
+            }
+        },
+        "accent": {
+            "warning_orange": {
+                "hex": "#FFB74D",
+                "usage": "Thông báo, điểm nhấn khuyến mãi, huy hiệu học sinh"
+            },
+            "background_mint": {
+                "hex": "#E8F5E9",
+                "usage": "Màu nền cho các khối nội dung, tạo cảm giác dịu mắt"
+            }
+        },
+        "neutral": {
+            "white": "#FFFFFF",
+            "light_gray": "#F5F5F5",
+            "border_color": "#E0E0E0"
+        }
+    },
+    "typography_hint": {
+        "heading_color": "#414141",
+        "body_text_color": "#212121",
+        "link_color": "#6BB81A"
+    }
+}
